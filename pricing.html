@@ -3,287 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#111013">
 <title>Pricing — VALLENT EXS</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;900&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --void:#0a0605;
-    --surface:#130b0c;
-    --surface-2:#1c1112;
-    --line: rgba(245,240,236,0.09);
-    --crimson:#a80f2c;
-    --crimson-deep:#3d0010;
-    --crimson-glow: rgba(168,15,44,0.35);
-    --gold:#f5a623;
-    --gold-deep:#5c3c06;
-    --gold-glow: rgba(245,166,35,0.30);
-    --ink:#f5f0ec;
-    --muted:#a3908d;
-    --muted-2:#6e5c5a;
-    --surface-3:#241618;
-    --line-2: rgba(245,240,236,0.16);
-    --shadow-lg: 0 26px 64px -22px rgba(0,0,0,0.68);
-    --shadow-sm: 0 10px 26px -14px rgba(0,0,0,0.55);
-    --radius-lg: 16px;
-    --radius-md: 10px;
-  }
-
-  *{ margin:0; padding:0; box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-
-  body{
-    background:var(--void);
-    color:var(--ink);
-    font-family:'Outfit', sans-serif;
-    font-weight:400;
-    overflow-x:hidden;
-    position:relative;
-  }
-
-  body::before{
-    content:"";
-    position:fixed; inset:0;
-    background-image:
-      radial-gradient(circle at 12% 6%, var(--crimson-glow), transparent 32%),
-      radial-gradient(circle at 90% 88%, var(--gold-glow), transparent 38%);
-    opacity:0.30;
-    pointer-events:none;
-    z-index:0;
-  }
-  body::after{
-    content:"";
-    position:fixed; inset:0;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
-    pointer-events:none;
-    z-index:1;
-    mix-blend-mode:overlay;
-  }
-
-  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:2; }
-
-  h1,h2,h3,.display{
-    font-family:'Big Shoulders', sans-serif;
-    font-weight:900;
-    text-transform:uppercase;
-    letter-spacing:0.01em;
-    line-height:0.95;
-  }
-  .mono{ font-family:'JetBrains Mono', monospace; letter-spacing:0.06em; }
-  a{ color:inherit; text-decoration:none; }
-
-  .hex{
-    --s: 40px;
-    width:var(--s); height:calc(var(--s) * 1.02);
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    display:flex; align-items:center; justify-content:center;
-    flex-shrink:0;
-  }
-
-  /* ================= NAV ================= */
-  nav{
-    position:sticky; top:0; z-index:50;
-    backdrop-filter: blur(14px);
-    background: rgba(10,6,5,0.72);
-    border-bottom:1px solid var(--line);
-  }
-  nav .row{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
-  .brand{ display:flex; align-items:center; gap:12px; }
-  .brand .hex{ background:linear-gradient(155deg, var(--crimson), var(--crimson-deep)); box-shadow:0 0 22px var(--crimson-glow); }
-  .brand .hex span{ font-family:'Big Shoulders',sans-serif; font-weight:900; font-size:20px; color:var(--ink); }
-  .brand-name{ font-family:'Big Shoulders',sans-serif; font-weight:700; font-size:19px; letter-spacing:0.03em; }
-  .brand-name b{ color:var(--gold); font-weight:900; }
-  .nav-links{ display:flex; align-items:center; gap:36px; }
-  .nav-links a{ font-size:13.5px; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.09em; transition:color .2s; }
-  .nav-links a:hover{ color:var(--ink); }
-  .nav-links a.active{ color:var(--gold); }
-
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:12px 24px;
-    font-family:'Outfit',sans-serif; font-weight:600; font-size:14px;
-    letter-spacing:0.02em;
-    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-    transition: transform .18s ease, box-shadow .18s ease;
-    cursor:pointer; border:none;
-  }
-  .btn-primary{ background:linear-gradient(135deg, var(--crimson), #5c0a1a); color:#fff; box-shadow:0 8px 24px -8px var(--crimson-glow); }
-  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 30px -6px var(--crimson-glow); }
-  .btn-gold{ background:linear-gradient(135deg, var(--gold), #8a5c10); color:#100608; box-shadow:0 8px 24px -8px var(--gold-glow); }
-  .btn-gold:hover{ transform:translateY(-2px); box-shadow:0 12px 30px -6px var(--gold-glow); }
-  .btn-ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
-  .btn-ghost:hover{ border-color: var(--muted); background:rgba(255,255,255,0.03); }
-  .btn-sm{ padding:9px 16px; font-size:12.5px; }
-  .btn-block{ width:100%; justify-content:center; }
-
-  /* ================= PAGE HEAD ================= */
-  .page-head{ padding:76px 0 56px; text-align:center; }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:10px;
-    font-size:12px; color:var(--gold);
-    text-transform:uppercase; letter-spacing:0.18em;
-    margin-bottom:20px; justify-content:center;
-  }
-  .eyebrow::before, .eyebrow::after{ content:""; width:26px; height:1px; background:var(--gold); }
-  .page-head h1{ font-size:clamp(38px,5.2vw,60px); margin-bottom:18px; }
-  .page-head p{ color:var(--muted); font-size:16px; max-width:560px; margin:0 auto; line-height:1.65; }
-
-  /* ================= PRODUCT SECTION ================= */
-  .product-section{ padding:36px 0 92px; }
-  .product-head{ display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:34px; flex-wrap:wrap; gap:16px; border-bottom:1px solid var(--line); padding-bottom:22px; }
-  .product-head .tag{ display:flex; align-items:center; gap:12px; }
-  .product-head .tag .hex{ width:34px; }
-  .product-head h2{ font-size:clamp(24px,3vw,32px); text-transform:none; letter-spacing:0; font-weight:700; font-family:'Outfit',sans-serif; }
-  .product-head p{ color:var(--muted); font-size:14px; max-width:420px; }
-
-  .tiers{ display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
-  .tiers.tiers-3{ grid-template-columns:repeat(3, 1fr); }
-
-  .tier{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius-lg);
-    padding:28px 24px;
-    display:flex; flex-direction:column;
-    position:relative;
-    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-    box-shadow:var(--shadow-sm);
-  }
-  .tier:hover{ transform:translateY(-6px); border-color:var(--line-2); box-shadow:var(--shadow-lg); }
-  .tier.featured{
-    border-color: rgba(245,166,35,0.4);
-    background:linear-gradient(160deg, var(--surface) 0%, rgba(245,166,35,0.06) 100%);
-    box-shadow:0 26px 64px -22px var(--gold-glow);
-  }
-  .tier-badge{
-    position:absolute; top:-11px; left:24px;
-    background:var(--gold); color:#100608;
-    font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;
-    padding:4px 10px; border-radius:3px;
-  }
-  .tier-name{ font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px; }
-  .tier-price{ font-family:'Big Shoulders',sans-serif; font-weight:900; font-size:38px; color:var(--ink); margin-bottom:2px; }
-  .tier-price sup{ font-size:16px; top:-14px; }
-  .tier-period{ font-size:12px; color:var(--muted-2); margin-bottom:22px; }
-  .tier-cta{ margin-top:auto; }
-
-  /* ================= PERKS (Premium only) ================= */
-  .perks{
-    margin:44px 0 0; padding:28px; border:1px solid var(--line); border-radius:12px;
-    background:var(--surface);
-  }
-  .perks-head{ font-size:13px; color:var(--gold); text-transform:uppercase; letter-spacing:0.12em; font-weight:600; margin-bottom:18px; }
-  .perks-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:14px 32px; }
-  .perk-item{ display:flex; gap:12px; align-items:flex-start; font-size:14px; color:var(--muted); line-height:1.55; }
-  .perk-item .mark{
-    flex-shrink:0; width:18px; height:18px; margin-top:2px;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    background:linear-gradient(135deg, var(--gold), var(--crimson));
-    display:flex; align-items:center; justify-content:center;
-  }
-  .perk-item .mark::after{ content:"✓"; font-size:10px; color:#100608; font-weight:900; }
-  .perk-item b{ color:var(--ink); font-weight:600; }
-
-  /* ================= FAQ / NOTE ================= */
-  .note-band{
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    padding:56px 0;
-  }
-  .note-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
-  .note-item .mono{ font-size:11px; color:var(--crimson); display:block; margin-bottom:10px; }
-  .note-item h3{ font-family:'Outfit',sans-serif; text-transform:none; font-weight:600; font-size:16px; letter-spacing:0; margin-bottom:8px; }
-  .note-item p{ font-size:13.5px; color:var(--muted); line-height:1.6; }
-
-  /* ================= FOOTER ================= */
-  footer{ padding:56px 0 40px; }
-  .foot-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; }
-  .foot-links{ display:flex; gap:28px; flex-wrap:wrap; }
-  .foot-links a{ font-size:13px; color:var(--muted); }
-  .foot-links a:hover{ color:var(--ink); }
-  .copyright{ font-size:12px; color:var(--muted-2); margin-top:28px; }
-
-  @media (max-width: 900px){
-    .tiers, .tiers.tiers-3{ grid-template-columns:repeat(2, 1fr); }
-    .perks-grid{ grid-template-columns:1fr; }
-    .note-grid{ grid-template-columns:1fr; gap:28px; }
-    .nav-links{ display:none; }
-    .page-head{ padding:44px 0 32px; }
-    .product-section{ padding:20px 0 56px; }
-  }
-  @media (max-width: 560px){
-    .tiers, .tiers.tiers-3{ grid-template-columns:1fr; }
-    .wrap{ padding:0 20px; }
-    .product-head{ flex-direction:column; align-items:flex-start; }
-  }
-
-  .hamburger{ display:none; width:38px; height:38px; align-items:center; justify-content:center; background:transparent; border:1px solid var(--line); border-radius:6px; cursor:pointer; flex-shrink:0; }
-  .hamburger .bars{ position:relative; width:16px; height:12px; }
-  .hamburger .bars span{ position:absolute; left:0; width:16px; height:2px; background:var(--ink); border-radius:1px; transition:.2s; }
-  .hamburger .bars span:nth-child(1){ top:0; }
-  .hamburger .bars span:nth-child(2){ top:5px; }
-  .hamburger .bars span:nth-child(3){ top:10px; }
-  .hamburger.open .bars span:nth-child(1){ top:5px; transform:rotate(45deg); }
-  .hamburger.open .bars span:nth-child(2){ opacity:0; }
-  .hamburger.open .bars span:nth-child(3){ top:5px; transform:rotate(-45deg); }
-
-  .mobile-menu{
-    display:none; position:fixed; left:0; right:0; top:65px; bottom:0; z-index:60;
-    background:var(--void); overflow-y:auto;
-    padding:8px 28px 40px; flex-direction:column;
-  }
-  .mobile-menu.open{ display:flex; }
-  .mobile-menu a{ padding:16px 2px; font-size:15px; color:var(--muted); border-bottom:1px solid var(--line); text-transform:uppercase; letter-spacing:0.06em; font-weight:500; }
-  .mobile-menu a.active{ color:var(--gold); }
-  .mobile-menu .btn{ margin-top:20px; justify-content:center; }
-
-  @media (max-width: 880px){
-    .hamburger{ display:flex; }
-  }
-
-  .brand-logo{ width:40px; height:40px; border-radius:50%; object-fit:cover; flex-shrink:0; filter:drop-shadow(0 0 10px var(--crimson-glow)); }
-  .brand-logo.sm{ width:32px; height:32px; }
-
-  /* ================= PROFESSIONAL POLISH LAYER ================= */
-  ::selection{ background:var(--crimson); color:#fff; }
-  ::-webkit-scrollbar{ width:10px; height:10px; }
-  ::-webkit-scrollbar-track{ background:var(--void); }
-  ::-webkit-scrollbar-thumb{ background:var(--surface-3); border-radius:8px; border:2px solid var(--void); }
-  ::-webkit-scrollbar-thumb:hover{ background:var(--muted-2); }
-  html{ scrollbar-color: var(--surface-3) var(--void); }
-
-  nav{ box-shadow:0 1px 0 var(--line), 0 16px 40px -26px rgba(0,0,0,0.7); }
-  nav::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
-    background:linear-gradient(90deg, transparent, var(--crimson-glow) 35%, var(--gold-glow) 65%, transparent); opacity:.6; }
-
-  .btn{ position:relative; overflow:hidden; isolation:isolate; }
-  .btn::before{ content:""; position:absolute; inset:0;
-    background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.22) 48%, transparent 66%);
-    transform:translateX(-130%); transition:transform .55s ease; z-index:1; pointer-events:none; }
-  .btn:hover::before{ transform:translateX(130%); }
-  .btn-primary{ background:linear-gradient(135deg, var(--crimson) 0%, #7a0d22 55%, #4a0714 100%);
-    box-shadow:0 10px 28px -12px var(--crimson-glow), inset 0 1px 0 rgba(255,255,255,0.08); }
-  .btn-primary:hover{ box-shadow:0 18px 38px -10px var(--crimson-glow), inset 0 1px 0 rgba(255,255,255,0.12); }
-  .btn-ghost{ backdrop-filter:blur(6px); }
-  .btn-ghost:hover{ box-shadow:0 8px 22px -14px rgba(0,0,0,.6); }
-
-  .hex{ position:relative; }
-  .hex::after{ content:""; position:absolute; inset:0; clip-path:inherit;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.14), inset 0 -6px 10px rgba(0,0,0,0.25); pointer-events:none; }
-
-  footer{ position:relative; }
-  footer::before{ content:""; position:absolute; top:0; left:0; right:0; height:1px;
-    background:linear-gradient(90deg, transparent, var(--line-2), transparent); }
-  .copyright{ opacity:.62; }
-
-  a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible{
-    outline:2px solid var(--gold); outline-offset:2px; border-radius:4px;
-  }
-
-  img{ image-rendering:-webkit-optimize-contrast; }
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -319,8 +45,8 @@
 <div class="page-head">
   <div class="wrap">
     <div class="eyebrow">Pricing</div>
-    <h1>UPGRADE YOUR<br>PRESENCE.</h1>
-    <p>No subscriptions you forget about — pick a duration, pay once, done. Everything below can be bought straight from Discord.</p>
+    <h1>Upgrade your presence.</h1>
+    <p>No subscriptions you forget about — pick a duration and pay once. Checkout runs through the dashboard: pay, upload your proof, and we activate it for you.</p>
   </div>
 </div>
 
@@ -364,7 +90,7 @@
     </div>
 
     <div class="perks">
-      <div class="perks-head">// Included with Premium</div>
+      <div class="perks-head">Included with Premium</div>
       <div class="perks-grid">
         <div class="perk-item"><div class="mark"></div><div><b>Custom gradient</b> (2–3 colors) on your rank card &amp; level-up card</div></div>
         <div class="perk-item"><div class="mark"></div><div><b>Separate custom gradient</b> for your profile ID card</div></div>
@@ -457,17 +183,17 @@
   <div class="wrap">
     <div class="note-grid">
       <div class="note-item">
-        <span class="mono">// HOW TO BUY</span>
-        <h3>Purchase via Discord</h3>
-        <p>Open a ticket or message the owner in the support server to arrange payment — everything is activated manually and shows up on your profile right away.</p>
+        <span class="mono">How to buy</span>
+        <h3>Checkout on the dashboard</h3>
+        <p>Pick a plan, log in with Discord, pay, and upload your payment proof. We verify it by hand, activate it on your account, and DM you when it is done.</p>
       </div>
       <div class="note-item">
-        <span class="mono">// NO SURPRISES</span>
+        <span class="mono">No surprises</span>
         <h3>One-time, not recurring</h3>
         <p>Every tier above is a single payment for a fixed duration. Nothing auto-renews or charges again without you asking for it.</p>
       </div>
       <div class="note-item">
-        <span class="mono">// STACKS WITH VOTES</span>
+        <span class="mono">Stacks with votes</span>
         <h3>Voting still helps</h3>
         <p>Voting on top.gg grants a temporary XP boost regardless of Premium status — it's a separate perk that stacks on top of whatever you already have.</p>
       </div>
